@@ -730,7 +730,7 @@ describe("realtime", () => {
   });
 
   it.each([
-    [429, { error: "too_many_sessions", limit: 4 }, ff.RateLimitError, "too_many_sessions"],
+    [429, { error: "concurrency_limited", limit: 4 }, ff.RateLimitError, "concurrency_limited"],
     [
       401,
       { status: 401, error: true, message: "Invalid or missing API key" },

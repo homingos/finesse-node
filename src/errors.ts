@@ -44,7 +44,7 @@ export class APIStatusError extends FinesseError {
    * `idempotency_in_progress`, `payload_too_large`, `invalid_input`, `idempotency_key_reused`,
    * `rate_limited`, `concurrency_limited`, `internal_error`, `upstream_error`, `upstream_busy`,
    * `unavailable`; plan denials: `insufficient_credits`, `quota_exhausted`, `feature_disabled`,
-   * `plan_limit_reached`; realtime: `too_many_sessions`. `null` when absent. */
+   * `plan_limit_reached`. `null` when absent. */
   readonly code: string | null;
   /** The decoded JSON body, or the raw text when it is not JSON. */
   readonly body: unknown;
@@ -119,7 +119,7 @@ export class PayloadTooLargeError extends APIStatusError {}
  * `Idempotency-Key` was reused for a different request (`idempotency_key_reused`). */
 export class UnprocessableEntityError extends APIStatusError {}
 /** 429: over the plan's requests per second (`rate_limited`) or concurrent synthesis
- * (`concurrency_limited`), or (realtime) `too_many_sessions`. Wait `retryAfter` seconds. */
+ * (`concurrency_limited`, which also covers realtime session limits). Wait `retryAfter` seconds. */
 export class RateLimitError extends APIStatusError {}
 /** 5xx: a server error, or the synthesis service failing (`upstream_error`, 502) or at
  * capacity (`upstream_busy`, 503, with `retryAfter`). Usually safe to retry. */

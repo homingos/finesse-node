@@ -98,7 +98,7 @@ describe.runIf(enabled)("live", { timeout: 180_000 }, () => {
         }
       }
       expect(e).toBeInstanceOf(ff.RateLimitError);
-      expect(["concurrency_limited", "too_many_sessions"]).toContain((e as ff.RateLimitError).code);
+      expect(["concurrency_limited"]).toContain((e as ff.RateLimitError).code);
       expect(sessions.length).toBeGreaterThan(0);
     } finally {
       await Promise.all(sessions.map((s) => s.close()));
