@@ -534,7 +534,7 @@ export class RealtimeSession {
   /**
    * Open the socket (no-op when open). Throws `AuthenticationError`, `PaymentRequiredError` or
    * `PermissionDeniedError` when the handshake is refused, `RateLimitError` with
-   * `code === "too_many_sessions"` when the workspace already has its maximum of sessions,
+   * `code === "concurrency_limited"` when the workspace already has its maximum of concurrent sessions,
    * and `APIConnectionError` / `APITimeoutError` when the service can't be reached.
    */
   open(): Promise<void> {

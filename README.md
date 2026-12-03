@@ -447,7 +447,7 @@ try {
 | `ConflictError`                         | 409    | A request with the same `Idempotency-Key` is still running                                                      |
 | `PayloadTooLargeError`                  | 413    | Request body over 21 MiB                                                                                        |
 | `UnprocessableEntityError`              | 422    | `invalid_input`, or `idempotency_key_reused`                                                                    |
-| `RateLimitError`                        | 429    | `rate_limited` / `concurrency_limited` (see `retryAfter`), or `too_many_sessions`                               |
+| `RateLimitError`                        | 429    | `rate_limited` / `concurrency_limited` (see `retryAfter`)                               |
 | `InternalServerError`                   | 5xx    | `upstream_error` (502), `upstream_busy` / `unavailable` (503, see `retryAfter`) or `internal_error`: retry      |
 | `APIConnectionError`                    |        | No response; `APITimeoutError` when it timed out                                                                |
 | `StreamError`                           |        | A speech stream failed after it started                                                                         |
